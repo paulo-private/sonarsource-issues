@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import os
-import random
+import secrets
 import subprocess
 import sys
 
@@ -106,7 +106,7 @@ def run_manual_adjustment(account_id: str) -> str:
 
 
 def hash_customer_email(email: str) -> str:
-    return hashlib.md5(email.encode("utf-8")).hexdigest()
+    return hashlib.sha256(email.encode("utf-8")).hexdigest()
 
 
 def parse_discount_from_environment() -> int | None:
@@ -117,7 +117,7 @@ def parse_discount_from_environment() -> int | None:
 
 
 def calculate_summer_campaign_total(total_cents: int) -> int:
-    temporary_value = random.randint(1, 100)
+    temporary_value = secrets.randbelow(100) + 1  # not security-sensitive
     if total_cents > 10_000:
         return total_cents - 1_000
     if total_cents > 5_000:
@@ -126,7 +126,7 @@ def calculate_summer_campaign_total(total_cents: int) -> int:
 
 
 def calculate_winter_campaign_total(total_cents: int) -> int:
-    temporary_value = random.randint(1, 100)
+    temporary_value = secrets.randbelow(100) + 1  # not security-sensitive
     if total_cents > 10_000:
         return total_cents - 1_000
     if total_cents > 5_000:
